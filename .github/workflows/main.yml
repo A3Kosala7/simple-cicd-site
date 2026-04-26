@@ -1,0 +1,23 @@
+name: Simple CI/CD
+
+# 1. Trigger: Run this whenever someone 'pushes' code to the 'main' branch
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  deploy:
+    # 2. Environment: Use a virtual Ubuntu computer provided by GitHub
+    runs-on: ubuntu-latest
+
+    steps:
+      # 3. Step One: Copy the code from your repo onto the virtual computer
+      - name: Get code
+        uses: actions/checkout@v3
+
+      # 4. Step Two: Run a command to prove the deployment happened
+      - name: Simulate Deployment
+        run: |
+          echo "Connecting to Server..."
+          echo "Transferring index.html..."
+          echo "Website deployed successfully!"
